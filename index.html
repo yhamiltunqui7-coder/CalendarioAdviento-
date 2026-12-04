@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario de Adviento · Para ti</title>
+  <style>
+    :root {
+      --bg-1: #16090e;
+      --bg-2: #2b1019;
+      --card: rgba(255, 248, 250, 0.08);
+      --card-border: rgba(255, 214, 224, 0.22);
+      --rose: #ff5d8f;
+      --rose-soft: #ff9ebb;
+      --gold: #ffd180;
+      --text: #fff7f9;
+      --muted: #f2ccd7;
+      --modal-bg: #1d0c12;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, var(--bg-2), var(--bg-1) 72%);
+      color: var(--text);
+      padding: 28px 16px 60px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding: 20px 14px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--rose-soft);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+      gap: 14px;
+    }
+
+    .door {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 18px 12px;
+      text-align: center;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 112px;
+    }
+
+    .door:hover {
+      transform: translateY(-4px);
+      border-color: var(--rose-soft);
+      background: rgba(255, 93, 143, 0.14);
+    }
+
+    .door.opened {
+      border-color: rgba(255, 209, 128, 0.45);
+      background: rgba(255, 209, 128, 0.08);
+    }
+
+    .day-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .day-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .badge-opened {
+      font-size: 0.68rem;
+      color: var(--gold);
+      opacity: 0.9;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 3, 6, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario de Adviento · Para ti</title>
+  <style>
+    :root {
+      --bg-1: #16090e;
+      --bg-2: #2b1019;
+      --card: rgba(255, 248, 250, 0.08);
+      --card-border: rgba(255, 214, 224, 0.22);
+      --rose: #ff5d8f;
+      --rose-soft: #ff9ebb;
+      --gold: #ffd180;
+      --text: #fff7f9;
+      --muted: #f2ccd7;
+      --modal-bg: #1d0c12;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, var(--bg-2), var(--bg-1) 72%);
+      color: var(--text);
+      padding: 28px 16px 60px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding: 20px 14px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--rose-soft);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+      gap: 14px;
+    }
+
+    .door {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 18px 12px;
+      text-align: center;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 112px;
+    }
+
+    .door:hover {
+      transform: translateY(-4px);
+      border-color: var(--rose-soft);
+      background: rgba(255, 93, 143, 0.14);
+    }
+
+    .door.opened {
+      border-color: rgba(255, 209, 128, 0.45);
+      background: rgba(255, 209, 128, 0.08);
+    }
+
+    .day-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .day-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .badge-opened {
+      font-size: 0.68rem;
+      color: var(--gold);
+      opacity: 0.9;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 3, 6, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--modal-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal.has-video .video-bg,
+    .modal.has-video .video-scrim {
+      display: block;
+    }
+
+    .video-bg {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .video-scrim {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(19, 9, 12, 0.62);
+      z-index: 1;
+    }
+
+    .modal-content {
+      position: relative;
+      z-index: 2;
+      padding: 26px 22px 24px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-day {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      font-size: 1.4rem;
+      color: var(--rose-soft);
+      margin-bottom: 14px;
+      padding-right: 34px;
+    }
+
+    .modal-message {
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .coupon-box {
+      background: rgba(255, 209, 128, 0.12);
+      border: 1px dashed var(--gold);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .coupon-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .coupon-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .coupon-detail {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .hearts-area {
+      margin-top: 14px;
+    }
+
+    .hearts-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .heart-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 93, 143, 0.15);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .heart-btn.picked {
+      background: rgba(255, 93, 143, 0.38);
+      border-color: var(--gold);
+      transform: scale(1.02);
+    }
+
+    .heart-reveal {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+      color: #fff;
+      font-size: 0.98rem;
+      min-height: 64px;
+    }
+
+    .audio-btn {
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(255, 209, 128, 0.18);
+      color: var(--gold);
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Diciembre Contigo · 24 Días</h1>
+      <p>Cada día tiene algo especial para ti. Toca una ventanita para abrir tu sorpresa.</p>
+    </header>
+
+    <main class="grid" id="calendarGrid"></main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="modalBox">
+      <video class="video-bg" id="day2Video" src="video-dia2.mp4" loop playsinline preload="metadata"></video>
+      <div class="video-scrim"></div>
+      <button class="close-btn" id="closeModal" aria-label="Cerrar">✕</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const DAYS = [
+      {
+        day: 1,
+        tag: "Inicio de diciembre",
+        title: "Partimos este diciembre juntos",
+        message: "Arrancamos diciembre con la mejor compañía posible. Qué lindo es empezar este mes sabiendo que te tengo cerca, mi niña hermosa."
+      },
+      {
+        day: 2,
+        tag: "Recuerdos + video",
+        title: "Momentos lindos que se quedan",
+        message: "Hay instantes contigo que se quedan grabados tal cual. Dale sonido si no partió solo y disfruta este pedacito de recuerdo.",
+        hasVideo: true
+      },
+      {
+        day: 3,
+        tag: "Cupón · Carta a mano",
+        title: "Cupón por una carta escrita a mano",
+        message: "Hoy no te dejo solo palabras en pantalla. Te dejo este cupón para que me cobres una carta escrita a mano de mi puño y letra, con calma y con todo lo que me nace decirte.",
+        coupon: {
+          title: "CUPÓN POR UNA CARTA ESCRITA A MANO",
+          detail: "Canjeable cuando quieras: yo la escribo en papel y te la entrego para que la guardes."
+        }
+      },
+      {
+        day: 4,
+        tag: "Hoy · 4 de diciembre",
+        title: "Panorama a tu elección",
+        message: "Hoy es 4 de diciembre y el día es tuyo. Sin excusas, sin que yo proponga algo a la rápida y sin enredos: hoy tú mandas y decides qué hacemos.",
+        coupon: {
+          title: "PANORAMA A TU ELECCIÓN (HOY 4 DE DICIEMBRE)",
+          detail: "Ir a comer algo, pasear, quedarnos tranquilos o el plan que se te ocurra hoy —lo que tú digas, ahí vamos."
+        }
+      },
+      {
+        day: 5,
+        tag: "Vale · Desayuno",
+        title: "Vale por un desayuno rico",
+        message: "Para empezar la mañana con calma y algo que realmente te guste.",
+        coupon: {
+          title: "VALE POR UN DESAYUNO RICO",
+          detail: "Canjeable por un desayuno a tu gusto para consentirte como corresponde."
+        }
+      },
+      {
+        day: 6,
+        tag: "Toca los corazones",
+        title: "Abre los tres corazones de hoy",
+        message: "Toca cada corazón uno por uno para ver lo que hay adentro:",
+        hearts: [
+          "Miamor siempre es importante desdetacar lo hermosa y linda que usted es, me encanta todo de usted, ute desdetaca entre tdas, me tiene super enamorado y loco que por tí haría lo que sea te amo mi niña hermosa",
+          "También decirte lo mucho que me importas y que ocupas un lugar enomre en mi corazón y en mi futuro, si Dios nos permite y nosotros poner de nuestra parte para formar un futuro juntos miamor, claro si el sentimiento es mutuo 💗",
+          "Me encanta esa mezcla tuya de ternura y carácter que hace que sea imposible aburrirse contigo ni un segundo."
+        ]
+      },
+      {
+        day: 7,
+        tag: "Un respiro",
+        title: "Un respiro en la semana",
+        message: "Si hoy andas cansada o con mil cosas en la cabeza, aquí estoy para escucharte, acompañarte y hacerte el día más liviano."
+      },
+      {
+        day: 8,
+        tag: "Cupón · Juegos y TikToks",
+        title: "Cupón por juegos y TikToks de pareja",
+        message: "Hoy toca activar modo diversión total: nada de andar aburridos, hoy nos toca jugar, reírnos y grabar TikToks de pareja aunque salgan chistosos o nos equivoquemos mil veces.",
+        coupon: {
+          title: "CUPÓN POR JUEGOS Y TIKTOKS DE PAREJA",
+          detail: "Válido para hacer los juegos que queramos y grabar nuestros TikToks juntos."
+        }
+      },
+      {
+        day: 9,
+        tag: "Día de película",
+        title: "Día de película a tu modo",
+        message: "Hoy es día de película: tú decides si prefieres ir al cine y elegir tú la película, o quedarnos en la casita viendo la película que quieras con tus snacks favoritos.",
+        coupon: {
+          title: "DÍA DE PELÍCULA (CINE O CASITA)",
+          detail: "Tú eliges la película (en cine o en casa) y tus snacks favoritos van por cuenta de este plan."
+        }
+      },
+      {
+        day: 10,
+        tag: "Dibujito + Carta a mano",
+        title: "Un dibujito lindo y carta hecha a mano",
+        message: "Un detalle hecho a mano especialmente para ti, con dibujo y carta escrita por mí para que lo guardes como un recuerdo nuestro.",
+        coupon: {
+          title: "DIBUJITO LINDO + CARTA HECHA A MANO POR MÍ",
+          detail: "Canjeable por un dibujito lindo acompañado de una carta escrita a mano por mí."
+        }
+      },
+      {
+        day: 11,
+        tag: "Toca los corazones",
+        title: "Tres corazones únicos para ti",
+        message: "Toca cada corazón para descubrir qué guarda:",
+        hearts: [
+          "Me encanta cómo hasta los días más normales se vuelven especiales cuando estoy contigo.",
+          "Admiro tu forma de salir adelante y la luz tan linda que tienes en todo lo que haces.",
+          "Si tuviera que volver a elegir, te volvería a elegir a ti mil veces sin dudarlo."
+        ]
+      },
+      {
+        day: 12,
+        tag: "Cupón · Pestañas",
+        title: "Cupón para pestañas",
+        message: "Porque me encanta consentirte y verte radiante.",
+        coupon: {
+          title: "CUPÓN PARA PESTAÑAS",
+          detail: "Válido para consentirte y dejarte aún más hermosa con tus pestañitas."
+        }
+      },
+      {
+        day: 13,
+        tag: "Salida · Parque",
+        title: "Salida a un parque diferente",
+        message: "Cambiemos de aire un rato y vayamos a caminar sin apuros.",
+        coupon: {
+          title: "SALIDA A UN PARQUE DIFERENTE",
+          detail: "Válido para ir a un parque distinto a conversar y despejarnos juntos."
+        }
+      },
+      {
+        day: 14,
+        tag: "Bajar el ritmo",
+        title: "A bajar el ritmo",
+        message: "A mitad de mes te mando un abrazo apretado para recordarte que te cuides, descanses y sepas que no estás sola en nada."
+      },
+      {
+        day: 15,
+        tag: "Cupón · Cosas dulces",
+        title: "Cupón por cosas dulces y ricas",
+        message: "Hoy se vale antojo sin culpa.",
+        coupon: {
+          title: "CUPÓN VÁLIDO PARA COSAS DULCES Y RICAS",
+          detail: "Canjeable por cosas dulces y ricas que te gusten."
+        }
+      },
+      {
+        day: 16,
+        tag: "Cupón · Cartitas de amor",
+        title: "Cupón de cartitas y amor con mucho cariño",
+        message: "Porque las palabras que nacen de verdad merecen quedarse en papel.",
+        coupon: {
+          title: "CUPÓN DE CARTITAS Y AMOR CON MUCHO CARIÑO",
+          detail: "Válido para cartitas llenas de amor y cariño de mi parte."
+        }
+      },
+      {
+        day: 17,
+        tag: "Mensaje especial",
+        title: "Un diciembre distinto contigo",
+        message: "Este día espero haberte regalado un diciembre más distinto a los muchos, te amo más cada día mi toya toya y que podamos acabar este año y empezar el otro año juntos 💗"
+      },
+      {
+        day: 18,
+        tag: "Vale · Fotos juntos",
+        title: "Vale por fotos juntos",
+        message: "Para capturar más momentos nuestros en este diciembre.",
+        coupon: {
+          title: "VALE POR FOTOS JUNTOS",
+          detail: "Canjeable para sacarnos fotos lindas juntos y guardar el recuerdo."
+        }
+      },
+      {
+        day: 19,
+        tag: "Sorpresa + Reina del día",
+        title: "Al final hay una sorpresa grande…",
+        message: "Al final hay una sorpresa grande… tómate el tiempo de pensar qué es. Y mientras tanto, hoy es un cupón válido para algo diferente que tú quisieras hacer: lo que sea que tú quieras, eres la reina y lo que tú quieres se hace.",
+        coupon: {
+          title: "CUPÓN VÁLIDO PARA ALGO DIFERENTE QUE TÚ QUIERAS HACER",
+          detail: "Hoy tú eres la reina: lo que sea que quieras hacer, se hace."
+        }
+      },
+      {
+        day: 20,
+        tag: "Vale comodín",
+        title: "Vale comodín de cariño",
+        message: "Un comodín especial guardado para cuando tú lo quieras usar.",
+        coupon: {
+          title: "VALE COMODÍN",
+          detail: "Canjeable por un detalle, ayuda o petición especial que elijas."
+        }
+      },
+      {
+        day: 21,
+        tag: "Recta final",
+        title: "Casi Nochebuena, mi princesa",
+        message: "Nos queda poco para noche buena mi princesa y sigo queriendo consentirte como te mereces 💗",
+        coupon: {
+          title: "DETALLE DE PREVIA A NOCHEBUENA",
+          detail: "Para seguir consintiéndote en estos días previos a Navidad."
+        }
+      },
+      {
+        day: 22,
+        tag: "Cupón · Regaloneo total",
+        title: "Vale por un regaloneo y atención total el día",
+        message: "Hoy el foco está 100% en ti, en que estés cómoda, feliz y bien regaloneada.",
+        coupon: {
+          title: "VALE POR UN REGALONEO Y ATENCIÓN TOTAL EL DÍA",
+          detail: "Válido para un día completo de regaloneo y atención total para ti."
+        }
+      },
+      {
+        day: 23,
+        tag: "Víspera",
+        title: "A un paso de Navidad",
+        message: "Ya se siente el cierre de estas semanas y me sigue alegrando cada instante compartido contigo."
+      },
+      {
+        day: 24,
+        tag: "Nochebuena",
+        title: "Nuestra Navidad juntos",
+        message: "Esta navidad fue muy diferente, el primer mes teniendo a la mujer que amo conmigo y siempre recodarte lo mucho que significas para mi pese a todo siempre nos apoyaremos y saldremos adelante juntos miamor gracias por acompañarme y seguir conmigo te amo mucho miamor 💗👩🏻‍❤️‍💋‍👨🏾"
+      }
+    ];
+
+    const STORAGE_KEY = "adviento_abiertos_v1";
+    const gridEl = document.getElementById("calendarGrid");
+    const backdropEl = document.getElementById("modalBackdrop");
+    const modalBoxEl = document.getElementById("modalBox");
+    const modalContentEl = document.getElementById("modalContent");
+    const closeModalEl = document.getElementById("closeModal");
+    const day2VideoEl = document.getElementById("day2Video");
+
+    function getOpenedDays() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function markDayOpened(dayNum) {
+      const opened = new Set(getOpenedDays());
+      opened.add(dayNum);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened]));
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const opened = new Set(getOpenedDays());
+      gridEl.innerHTML = "";
+
+      DAYS.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.className = "door" + (opened.has(item.day) ? " opened" : "");
+        btn.type = "button";
+        btn.innerHTML = `
+          <span class="day-num">${item.day}</span>
+          <span class="day-tag">${item.tag}</span>
+          ${opened.has(item.day) ? '<span class="badge-opened">✓ Abierto</span>' : ""}
+        `;
+        btn.addEventListener("click", () => openDay(item));
+        gridEl.appendChild(btn);
+      });
+    }
+
+    function openDay(item) {
+      markDayOpened(item.day);
+      modalBoxEl.classList.toggle("has-video", Boolean(item.hasVideo));
+
+      let extraHtml = "";
+
+      if (item.coupon) {
+        extraHtml += `
+          <div class="coupon-box">
+            <div class="coupon-label">Cupón / Vale</div>
+            <div class="coupon-title">${item.coupon.title}</div>
+            <div class="coupon-detail">${item.coupon.detail}</div>
+          </div>
+        `;
+      }
+
+      if (item.hearts && item.hearts.length) {
+        extraHtml += `
+          <div class="hearts-area">
+            <div class="hearts-buttons" id="heartsButtons">
+              ${item.hearts.map((_, idx) => `
+                <button type="button" class="heart-btn" data-index="${idx}">❤️ #${idx + 1}</button>
+              `).join("")}
+            </div>
+            <div class="heart-reveal" id="heartReveal">Toca un corazón para leer su mensaje.</div>
+          </div>
+        `;
+      }
+
+      if (item.hasVideo) {
+        extraHtml += `
+          <button type="button" class="audio-btn" id="toggleVideoAudioBtn">🔊 Reproducir con sonido</button>
+        `;
+      }
+
+      modalContentEl.innerHTML = `
+        <div class="modal-day">Día ${item.day} de diciembre</div>
+        <h2 class="modal-title">${item.title}</h2>
+        <p class="modal-message">${item.message}</p>
+        ${extraHtml}
+      `;
+
+      if (item.hearts && item.hearts.length) {
+        const buttons = modalContentEl.querySelectorAll(".heart-btn");
+        const reveal = modalContentEl.querySelector("#heartReveal");
+        buttons.forEach((hBtn) => {
+          hBtn.addEventListener("click", () => {
+            buttons.forEach((b) => b.classList.remove("picked"));
+            hBtn.classList.add("picked");
+            const idx = Number(hBtn.dataset.index);
+            reveal.textContent = item.hearts[idx];
+          });
+        });
+      }
+
+      if (item.hasVideo) {
+        day2VideoEl.currentTime = 0;
+        day2VideoEl.muted = false;
+        day2VideoEl.play().catch(() => {
+          day2VideoEl.muted = true;
+          day2VideoEl.play().catch(() => {});
+        });
+
+        const audioBtn = modalContentEl.querySelector("#toggleVideoAudioBtn");
+        if (audioBtn) {
+          audioBtn.addEventListener("click", () => {
+            day2VideoEl.muted = false;
+            day2VideoEl.play().catch(() => {});
+            audioBtn.textContent = "🔊 Sonido activado";
+          });
+        }
+      } else {
+        day2VideoEl.pause();
+      }
+
+      backdropEl.classList.add("active");
+    }
+
+    function closeModal() {
+      backdropEl.classList.remove("active");
+      day2VideoEl.pause();
+    }
+
+    closeModalEl.addEventListener("click", closeModal);
+    backdropEl.addEventListener("click", (e) => {
+      if (e.target === backdropEl) closeModal();
+    });
+
+    renderGrid();
+  </script>
+</body>
+</html>
+: 1000;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--modal-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal.has-video .video-bg,
+    .modal.has-video .video-scrim {
+      display: block;
+    }
+
+    .video-bg {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .video-scrim {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(19, 9, 12, 0.62);
+      z-index: 1;
+    }
+
+    .modal-content {
+      position: relative;
+      z-index: 2;
+      padding: 26px 22px 24px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-day {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      font-size: 1.4rem;
+      color: var(--rose-soft);
+      margin-bottom: 14px;
+      padding-right: 34px;
+    }
+
+    .modal-message {
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .coupon-box {
+      background: rgba(255, 209, 128, 0.12);
+      border: 1px dashed var(--gold);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .coupon-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .coupon-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .coupon-detail {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .hearts-area {
+      margin-top: 14px;
+    }
+
+    .hearts-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .heart-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 93, 143, 0.15);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .heart-btn.picked {
+      background: rgba(255, 93, 143, 0.38);
+      border-color: var(--gold);
+      transform: scale(1.02);
+    }
+
+    .heart-reveal {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+      color: #fff;
+      font-size: 0.98rem;
+      min-height: 64px;
+    }
+
+    .audio-btn {
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(255, 209, 128, 0.18);
+      color: var(--gold);
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Diciembre Contigo · 24 Días</h1>
+      <p>Cada día tiene algo especial para ti. Toca una ventanita para abrir tu sorpresa.</p>
+    </header>
+
+    <main class="grid" id="calendarGrid"></main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="modalBox">
+      <video class="video-bg" id="day2Video" src="video-dia2.mp4" loop playsinline preload="metadata"></video>
+      <div class="video-scrim"></div>
+      <button class="close-btn" id="closeModal" aria-label="Cerrar">✕</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const DAYS = [
+      {
+        day: 1,
+        tag: "Inicio de diciembre",
+        title: "Partimos este diciembre juntos",
+        message: "Arrancamos diciembre con la mejor compañía posible. Qué lindo es empezar este mes sabiendo que te tengo cerca, mi niña hermosa."
+      },
+      {
+        day: 2,
+        tag: "Recuerdos + video",
+        title: "Momentos lindos que se quedan",
+        message: "Hay instantes contigo que se quedan grabados tal cual. Dale sonido si no partió solo y disfruta este pedacito de recuerdo.",
+        hasVideo: true
+      },
+      {
+        day: 3,
+        tag: "Cupón · Carta a mano",
+        title: "Cupón por una carta escrita a mano",
+        message: "Hoy no te dejo solo palabras en pantalla. Te dejo este cupón para que me cobres una carta escrita a mano de mi puño y letra, con calma y con todo lo que me nace decirte.",
+        coupon: {
+          title: "CUPÓN POR UNA CARTA ESCRITA A MANO",
+          detail: "Canjeable cuando quieras: yo la escribo en papel y te la entrego para que la guardes."
+        }
+      },
+      {
+        day: 4,
+        tag: "Hoy · 4 de diciembre",
+        title: "Panorama a tu elección",
+        message: "Hoy es 4 de diciembre y el día es tuyo. Sin excusas, sin que yo proponga algo a la rápida y sin enredos: hoy tú mandas y decides qué hacemos.",
+        coupon: {
+          title: "PANORAMA A TU ELECCIÓN (HOY 4 DE DICIEMBRE)",
+          detail: "Ir a comer algo, pasear, quedarnos tranquilos o el plan que se te ocurra hoy —lo que tú digas, ahí vamos."
+        }
+      },
+      {
+        day: 5,
+        tag: "Vale · Desayuno",
+        title: "Vale por un desayuno rico",
+        message: "Para empezar la mañana con calma y algo que realmente te guste.",
+        coupon: {
+          title: "VALE POR UN DESAYUNO RICO",
+          detail: "Canjeable por un desayuno a tu gusto para consentirte como corresponde."
+        }
+      },
+      {
+        day: 6,
+        tag: "Toca los corazones",
+        title: "Abre los tres corazones de hoy",
+        message: "Toca cada corazón uno por uno para ver lo que hay adentro:",
+        hearts: [
+          "Miamor siempre es importante desdetacar lo hermosa y linda que usted es, me encanta todo de usted, ute desdetaca entre tdas, me tiene super enamorado y loco que por tí haría lo que sea te amo mi niña hermosa",
+          "También decirte lo mucho que me importas y que ocupas un lugar enomre en mi corazón y en mi futuro, si Dios nos permite y nosotros poner de nuestra parte para formar un futuro juntos miamor, claro si el sentimiento es mutuo 💗",
+          "Me encanta esa mezcla tuya de ternura y carácter que hace que sea imposible aburrirse contigo ni un segundo."
+        ]
+      },
+      {
+        day: 7,
+        tag: "Un respiro",
+        title: "Un respiro en la semana",
+        message: "Si hoy andas cansada o con mil cosas en la cabeza, aquí estoy para escucharte, acompañarte y hacerte el día más liviano."
+      },
+      {
+        day: 8,
+        tag: "Cupón · Juegos y TikToks",
+        title: "Cupón por juegos y TikToks de pareja",
+        message: "Hoy toca activar modo diversión total: nada de andar aburridos, hoy nos toca jugar, reírnos y grabar TikToks de pareja aunque salgan chistosos o nos equivoquemos mil veces.",
+        coupon: {
+          title: "CUPÓN POR JUEGOS Y TIKTOKS DE PAREJA",
+          detail: "Válido para hacer los juegos que queramos y grabar nuestros TikToks juntos."
+        }
+      },
+      {
+        day: 9,
+        tag: "Día de película",
+        title: "Día de película a tu modo",
+        message: "Hoy es día de película: tú decides si prefieres ir al cine y elegir tú la película, o quedarnos en la casita viendo la película que quieras con tus snacks favoritos.",
+        coupon: {
+          title: "DÍA DE PELÍCULA (CINE O CASITA)",
+          detail: "Tú eliges la película (en cine o en casa) y tus snacks favoritos van por cuenta de este plan."
+        }
+      },
+      {
+        day: 10,
+        tag: "Dibujito + Carta a mano",
+        title: "Un dibujito lindo y carta hecha a mano",
+        message: "Un detalle hecho a mano especialmente para ti, con dibujo y carta escrita por mí para que lo guardes como un recuerdo nuestro.",
+        coupon: {
+          title: "DIBUJITO LINDO + CARTA HECHA A MANO POR MÍ",
+          detail: "Canjeable por un dibujito lindo acompañado de una carta escrita a mano por mí."
+        }
+      },
+      {
+        day: 11,
+        tag: "Toca los corazones",
+        title: "Tres corazones únicos para ti",
+        message: "Toca cada corazón para descubrir qué guarda:",
+        hearts: [
+          "Me encanta cómo hasta los días más normales se vuelven especiales cuando estoy contigo.",
+          "Admiro tu forma de salir adelante y la luz tan linda que tienes en todo lo que haces.",
+          "Si tuviera que volver a elegir, te volvería a elegir a ti mil veces sin dudarlo."
+        ]
+      },
+      {
+        day: 12,
+        tag: "Cupón · Pestañas",
+        title: "Cupón para pestañas",
+        message: "Porque me encanta consentirte y verte radiante.",
+        coupon: {
+          title: "CUPÓN PARA PESTAÑAS",
+          detail: "Válido para consentirte y dejarte aún más hermosa con tus pestañitas."
+        }
+      },
+      {
+        day: 13,
+        tag: "Salida · Parque",
+        title: "Salida a un parque diferente",
+        message: "Cambiemos de aire un rato y vayamos a caminar sin apuros.",
+        coupon: {
+          title: "SALIDA A UN PARQUE DIFERENTE",
+          detail: "Válido para ir a un parque distinto a conversar y despejarnos juntos."
+        }
+      },
+      {
+        day: 14,
+        tag: "Bajar el ritmo",
+        title: "A bajar el ritmo",
+        message: "A mitad de mes te mando un abrazo apretado para recordarte que te cuides, descanses y sepas que no estás sola en nada."
+      },
+      {
+        day: 15,
+        tag: "Cupón · Cosas dulces",
+        title: "Cupón por cosas dulces y ricas",
+        message: "Hoy se vale antojo sin culpa.",
+        coupon: {
+          title: "CUPÓN VÁLIDO PARA COSAS DULCES Y RICAS",
+          detail: "Canjeable por cosas dulces y ricas que te gusten."
+        }
+      },
+      {
+        day: 16,
+        tag: "Cupón · Cartitas de amor",
+        title: "Cupón de cartitas y amor con mucho cariño",
+        message: "Porque las palabras que nacen de verdad merecen quedarse en papel.",
+        coupon: {
+          title: "CUPÓN DE CARTITAS Y AMOR CON MUCHO CARIÑO",
+          detail: "Válido para cartitas llenas de amor y cariño de mi parte."
+        }
+      },
+      {
+        day: 17,
+        tag: "Mensaje especial",
+        title: "Un diciembre distinto contigo",
+        message: "Este día espero haberte regalado un diciembre más distinto a los muchos, te amo más cada día mi toya toya y que podamos acabar este año y empezar el otro año juntos 💗"
+      },
+      {
+        day: 18,
+        tag: "Vale · Fotos juntos",
+        title: "Vale por fotos juntos",
+        message: "Para capturar más momentos nuestros en este diciembre.",
+        coupon: {
+          title: "VALE POR FOTOS JUNTOS",
+          detail: "Canjeable para sacarnos fotos lindas juntos y guardar el recuerdo."
+        }
+      },
+      {
+        day: 19,
+        tag: "Sorpresa + Reina del día",
+        title: "Al final hay una sorpresa grande…",
+        message: "Al final hay una sorpresa grande… tómate el tiempo de pensar qué es. Y mientras tanto, hoy es un cupón válido para algo diferente que tú quisieras hacer: lo que sea que tú quieras, eres la reina y lo que tú quieres se hace.",
+        coupon: {
+          title: "CUPÓN VÁLIDO PARA ALGO DIFERENTE QUE TÚ QUIERAS HACER",
+          detail: "Hoy tú eres la reina: lo que sea que quieras hacer, se hace."
+        }
+      },
+      {
+        day: 20,
+        tag: "Vale comodín",
+        title: "Vale comodín de cariño",
+        message: "Un comodín especial guardado para cuando tú lo quieras usar.",
+        coupon: {
+          title: "VALE COMODÍN",
+          detail: "Canjeable por un detalle, ayuda o petición especial que elijas."
+        }
+      },
+      {
+        day: 21,
+        tag: "Recta final",
+        title: "Casi Nochebuena, mi princesa",
+        message: "Nos queda poco para noche buena mi princesa y sigo queriendo consentirte como te mereces 💗",
+        coupon: {
+          title: "DETALLE DE PREVIA A NOCHEBUENA",
+          detail: "Para seguir consintiéndote en estos días previos a Navidad."
+        }
+      },
+      {
+        day: 22,
+        tag: "Cupón · Regaloneo total",
+        title: "Vale por un regaloneo y atención total el día",
+        message: "Hoy el foco está 100% en ti, en que estés cómoda, feliz y bien regaloneada.",
+        coupon: {
+          title: "VALE POR UN REGALONEO Y ATENCIÓN TOTAL EL DÍA",
+          detail: "Válido para un día completo de regaloneo y atención total para ti."
+        }
+      },
+      {
+        day: 23,
+        tag: "Víspera",
+        title: "A un paso de Navidad",
+        message: "Ya se siente el cierre de estas semanas y me sigue alegrando cada instante compartido contigo."
+      },
+      {
+        day: 24,
+        tag: "Nochebuena",
+        title: "Nuestra Navidad juntos",
+        message: "Esta navidad fue muy diferente, el primer mes teniendo a la mujer que amo conmigo y siempre recodarte lo mucho que significas para mi pese a todo siempre nos apoyaremos y saldremos adelante juntos miamor gracias por acompañarme y seguir conmigo te amo mucho miamor 💗👩🏻‍❤️‍💋‍👨🏾"
+      }
+    ];
+
+    const STORAGE_KEY = "adviento_abiertos_v1";
+    const gridEl = document.getElementById("calendarGrid");
+    const backdropEl = document.getElementById("modalBackdrop");
+    const modalBoxEl = document.getElementById("modalBox");
+    const modalContentEl = document.getElementById("modalContent");
+    const closeModalEl = document.getElementById("closeModal");
+    const day2VideoEl = document.getElementById("day2Video");
+
+    function getOpenedDays() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function markDayOpened(dayNum) {
+      const opened = new Set(getOpenedDays());
+      opened.add(dayNum);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened]));
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const opened = new Set(getOpenedDays());
+      gridEl.innerHTML = "";
+
+      DAYS.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.className = "door" + (opened.has(item.day) ? " opened" : "");
+        btn.type = "button";
+        btn.innerHTML = `
+          <span class="day-num">${item.day}</span>
+          <span class="day-tag">${item.tag}</span>
+          ${opened.has(item.day) ? '<span class="badge-opened">✓ Abierto</span>' : ""}
+        `;
+        btn.addEventListener("click", () => openDay(item));
+        gridEl.appendChild(btn);
+      });
+    }
+
+    function openDay(item) {
+      markDayOpened(item.day);
+      modalBoxEl.classList.toggle("has-video", Boolean(item.hasVideo));
+
+      let extraHtml = "";
+
+      if (item.coupon) {
+        extraHtml += `
+          <div class="coupon-box">
+            <div class="coupon-label">Cupón / Vale</div>
+            <div class="coupon-title">${item.coupon.title}</div>
+            <div class="coupon-detail">${item.coupon.detail}</div>
+          </div>
+        `;
+      }
+
+      if (item.hearts && item.hearts.length) {
+        extraHtml += `
+          <div class="hearts-area">
+            <div class="hearts-buttons" id="heartsButtons">
+              ${item.hearts.map((_, idx) => `
+                <button type="button" class="heart-btn" data-index="${idx}">❤️ #${idx + 1}</button>
+              `).join("")}
+            </div>
+            <div class="heart-reveal" id="heartReveal">Toca un corazón para leer su mensaje.</div>
+          </div>
+        `;
+      }
+
+      if (item.hasVideo) {
+        extraHtml += `
+          <button type="button" class="audio-btn" id="toggleVideoAudioBtn">🔊 Reproducir con sonido</button>
+        `;
+      }
+
+      modalContentEl.innerHTML = `
+        <div class="modal-day">Día ${item.day} de diciembre</div>
+        <h2 class="modal-title">${item.title}</h2>
+        <p class="modal-message">${item.message}</p>
+        ${extraHtml}
+      `;
+
+      if (item.hearts && item.hearts.length) {
+        const buttons = modalContentEl.querySelectorAll(".heart-btn");
+        const reveal = modalContentEl.querySelector("#heartReveal");
+        buttons.forEach((hBtn) => {
+          hBtn.addEventListener("click", () => {
+            buttons.forEach((b) => b.classList.remove("picked"));
+            hBtn.classList.add("picked");
+            const idx = Number(hBtn.dataset.index);
+            reveal.textContent = item.hearts[idx];
+          });
+        });
+      }
+
+      if (item.hasVideo) {
+        day2VideoEl.currentTime = 0;
+        day2VideoEl.muted = false;
+        day2VideoEl.play().catch(() => {
+          day2VideoEl.muted = true;
+          day2VideoEl.play().catch(() => {});
+  
